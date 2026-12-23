@@ -1,0 +1,138 @@
+/* Only the canvas around the screens. The project's styles stay inside them. */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: #262626;
+  color: #a3a3a3;
+  font:
+    600 14px/20px system-ui,
+    sans-serif;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#viewport:active {
+  cursor: grabbing;
+}
+
+#world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
+
+.frame {
+  position: absolute;
+}
+
+.frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+  /* The canvas needs the scroll and drag events that happen over a screen. */
+  pointer-events: none;
+}
+
+/* The label stays the same size at every zoom. */
+.frame a {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: calc(100% * var(--zoom));
+  padding-bottom: 4px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  outline: none;
+  cursor: pointer;
+  transform: scale(calc(1 / var(--zoom)));
+  transform-origin: bottom left;
+}
+
+.frame a:hover {
+  z-index: 1;
+  width: max-content;
+  min-width: calc(100% * var(--zoom));
+  background: #262626;
+  color: white;
+}
+
+.frame a:focus-visible {
+  color: white;
+  text-decoration: underline;
+}
+
+#world[data-far] a {
+  visibility: hidden;
+}
+
+#empty {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+#empty code {
+  color: white;
+}
+
+#toolbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: #171717;
+}
+
+#toolbar button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #e5e5e5;
+  font: inherit;
+}
+
+#toolbar button:hover {
+  background: #404040;
+}
+
+#toolbar button:focus-visible {
+  outline: 2px solid white;
+}
+
+#zoom-reset {
+  width: 56px;
+  font-variant-numeric: tabular-nums;
+}

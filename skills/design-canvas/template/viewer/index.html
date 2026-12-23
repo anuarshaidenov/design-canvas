@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canvas · %PROJECT%</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/viewer/viewer.css" />
+    <script type="module" src="/viewer/viewer.js"></script>
+  </head>
+  <body>
+    <main id="viewport">
+      <div id="world"></div>
+    </main>
+    <p id="empty" hidden>
+      <span>
+        No screens yet. Add an HTML file to <code>canvas/screens</code> and it
+        shows up here.
+      </span>
+    </p>
+    <div id="toolbar">
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out (−)">
+        −
+      </button>
+      <button id="zoom-reset" title="Zoom to 100% (0)"></button>
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button id="zoom-fit" title="Show all screens (1)">Fit</button>
+    </div>
+  </body>
+</html>
